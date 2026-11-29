@@ -36,8 +36,8 @@ lopjlb ticker AAPL info
 lopjlb ticker AAPL chart
 lopjlb regime
 lopjlb regime-history           # public ~1y regime history
-lopjlb ask "What is the current market regime?"
-lopjlb ask "AAPL signal brief" --payload   # done JSON: route/symbol/response/followups/embeds
+lopjlb ask "What is the current market regime?"   # JSON envelope by default (--text for markdown)
+lopjlb ask "AAPL signal brief" --payload          # explicit JSON alias (route/symbol/response/followups/embeds)
 # Sample done-frames (ticker_context / desk / chart embeds): see workflows.md § NLP desk
 lopjlb pulse
 lopjlb hours                    # world exchange open/closed (/market-hours)
@@ -54,11 +54,13 @@ lopjlb predict                  # prediction markets summary (or: predict AAPL)
 lopjlb calendar earnings        # 7 days back → 14 ahead (--days-back / --days-ahead, max 120)
 lopjlb calendar econ
 lopjlb treasuries               # US yield curve (/treasury-rates)
+lopjlb compare AAPL MSFT        # normalized total-return comparison (--range 1y|3y|5y|max)
+lopjlb options bull-spreads     # public option ledger (--view opportunities --limit 25; 6 boards)
 lopjlb ledger
 lopjlb signal-history
 lopjlb sd50
 lopjlb schema                   # CLI → REST map + schema URL pointers
-lopjlb schema metrics           # 186 screener columns (ui_id ↔ api_key)
+lopjlb schema metrics           # 180 screener columns (ui_id ↔ api_key)
 lopjlb schema presets
 lopjlb schema scopes
 lopjlb ticker AAPL income       # BDC/REIT/CEF/ETF/pref income.metrics
