@@ -10,7 +10,7 @@ Separate host protocol for Claude, ChatGPT, Cursor and similar. **Not** the CLI 
 | Auth | OAuth sign-in with a LOPJLB account (WorkOS AuthKit). Enterprise: `X-LOPJLB-API-Key` for headless use |
 | OAuth metadata | https://www.lopjlb.com/.well-known/oauth-protected-resource/mcp |
 | Server card | https://www.lopjlb.com/mcp/server-card |
-| Docs | https://www.lopjlb.com/developers#mcp |
+| Docs | https://www.lopjlb.com/developers/mcp |
 
 ## What each plan gets
 
@@ -117,6 +117,6 @@ Public in-page tools via `document.modelContext` (Chrome origin trial). Tools li
 ## Related
 
 - https://www.lopjlb.com/auth.md — Agent Registration / claim for REST Bearer (a claimed token also reaches MCP)
-- https://www.lopjlb.com/developers#mcp
+- https://www.lopjlb.com/developers/mcp
 - https://www.lopjlb.com/bff/api/schema/metrics
 - Bulk export (REST, not MCP): `GET /bff/api/export/signals.csv` (thin)
