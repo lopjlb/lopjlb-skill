@@ -60,6 +60,10 @@ curl -fsSL https://www.lopjlb.com/install.sh | sh
 `import lopjlb` exposes the same REST client from Python
 ([PyPI](https://pypi.org/project/lopjlb/)).
 
+Presets in `lopjlb screen`, `lopjlb options`, `lopjlb compare` and
+`lopjlb --version` need **0.1.9 or later**. If a command is missing, upgrade
+(`uv tool upgrade lopjlb`) or use the matching MCP tool.
+
 Then ask your agent about U.S. equity signals, market regime, `lopjlb ticker AAPL`, or the NLP desk (`lopjlb ask` / MCP `ask_research_desk`).
 
 ## What you get (shapes)
@@ -79,6 +83,18 @@ lopjlb ask "upcomin economic event" --payload
 ```
 
 Full recipes + Enterprise `screen` / `schema metrics` samples: [skills/lopjlb/references/workflows.md](skills/lopjlb/references/workflows.md).
+
+## Screen the book
+
+15 presets, the same ones as on the [website screener](https://www.lopjlb.com/screener), plus scopes such as `SP500`, `WEEKLY`, `REIT` or a sector. Preset and scope combine.
+
+| Surface | Example | Plan |
+|---|---|---|
+| MCP | `screen_universe` with `preset: "deep-value"`, `scope: "Technology"` | Essential (S&P 500 stocks) · Research and up (full book) |
+| CLI | `lopjlb screen --preset deep-value --scope Technology` | Enterprise key |
+| Names, no key | `lopjlb schema presets` · `lopjlb schema scopes` | Public |
+
+`total` is the number of matches, before `limit`. An unknown preset or scope is an error that lists the valid names, never an unfiltered book.
 
 ## Layout
 

@@ -62,12 +62,12 @@ never from token scopes. A claimed agent-registration token (https://www.lopjlb.
 ## Tools (typical; availability follows the plan)
 
 - `get_metrics_schema` / `list_screener_presets` / `list_screener_scopes` (definitions — call before inventing columns)
-- `get_market_regime` / `get_regime_history`
+- `get_market_regime` / `get_regime_history` (newest 30 days of the range, oldest first; pass an earlier `end` to go further back)
 - `search_tickers`
 - `get_ticker_summary` (compact; uses signal-card internally)
 - `get_ticker_detail`
 - `get_screener_preview` (SPY25 preview slice)
-- `screen_universe` — `asset` stocks|etf|crypto|index|commodity|all; `scope`; `preset`; `profile` compact|core|screener; limit ≤50
+- `screen_universe` — `asset` stocks|etf|crypto|index|commodity|all; `scope`; `preset`; `profile` compact|core|screener; limit ≤50. `preset` and `scope` combine; `total` counts all matches; an unknown name is an error listing the valid ones. For ETFs, crypto, indices or commodities set `asset`: with the default `stocks`, those scopes return 0 rows
 - `get_peers` (Pro+)
 - `get_market_pulse`
 - `get_congress_summary` / `get_congress_symbol`

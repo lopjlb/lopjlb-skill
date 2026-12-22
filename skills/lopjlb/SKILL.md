@@ -11,7 +11,7 @@ description: >
 license: Proprietary. See LICENSE.
 metadata:
   author: LOPJLB Research
-  version: 1.3.0
+  version: 1.3.1
   category: finance-research
   tags: equities, etf, signals, regime, market-regime, screener, cli, mcp, bff, quant-research
   documentation: https://www.lopjlb.com/developers
@@ -101,6 +101,7 @@ Anon freemium ticker routes (`signal-card` / `detail` / `earnings-intel`): **30/
 ```bash
 export LOPJLB_API_KEY=lopjlb_live_…
 lopjlb screen
+lopjlb screen --preset momentum-pullback --scope Technology
 lopjlb export signals --out signals.csv
 lopjlb export archive --source sd50 --month 2024_12
 ```

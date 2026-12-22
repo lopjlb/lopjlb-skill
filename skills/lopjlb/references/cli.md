@@ -17,6 +17,9 @@ brew install lopjlb/tap/lopjlb
 pip install lopjlb
 ```
 
+Presets in `lopjlb screen`, `options`, `compare` and `--version` need **0.1.9 or
+later**. Upgrade with `uv tool upgrade lopjlb`.
+
 ## Agent claim (optional)
 
 ```bash
@@ -60,7 +63,7 @@ lopjlb ledger
 lopjlb signal-history
 lopjlb sd50
 lopjlb schema                   # CLI → REST map + schema URL pointers
-lopjlb schema metrics           # 180 screener columns (ui_id ↔ api_key)
+lopjlb schema metrics           # 186 screener columns (ui_id ↔ api_key)
 lopjlb schema presets
 lopjlb schema scopes
 lopjlb ticker AAPL income       # BDC/REIT/CEF/ETF/pref income.metrics
@@ -92,6 +95,7 @@ export LOPJLB_API_KEY=lopjlb_live_…
 lopjlb screen --asset all --profile screener   # merge 5 partitions (Pro REST via key)
 lopjlb screen --asset etf --scope WEEKLY --limit 50 --profile core
 lopjlb screen --preset momentum-pullback --limit 25
+lopjlb screen --preset deep-value --scope Technology    # preset, then scope
 lopjlb peers AAPL
 lopjlb sd50 allocation          # Pro allocation JSON (not public L1 feed)
 lopjlb iexh --limit 40          # I·EXH overlay (API key)
@@ -105,6 +109,8 @@ lopjlb intraday AAPL
 ```
 
 Mint keys in https://www.lopjlb.com/settings after Enterprise entitlement is active.
+
+**Presets and scopes:** presets use the website screener's filters and order. `total` counts every match, before `--limit`. `--scope` takes a value (`SP500`) or slug (`sp-500`). Unknown names exit 2 (`unknown_preset`, `unknown_scope`) and list the valid ones; `unsupported_preset` (exit 1) means the CLI needs an upgrade. For ETF, CRYPTO, INDEX or COMMODITY set `--asset`, not just `--scope`.
 
 **Note:** `export/signals.csv` ≠ full screener columns. For screener-shaped rows use `lopjlb screen --profile screener`. PIT `universes spy500` ≠ live SP500 screen `--scope SP500`.
 
