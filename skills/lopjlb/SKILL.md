@@ -11,7 +11,7 @@ description: >
 license: Proprietary. See LICENSE.
 metadata:
   author: LOPJLB Research
-  version: 1.3.1
+  version: 1.3.2
   category: finance-research
   tags: equities, etf, signals, regime, market-regime, screener, cli, mcp, bff, quant-research
   documentation: https://www.lopjlb.com/developers
